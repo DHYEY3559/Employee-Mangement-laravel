@@ -10,6 +10,10 @@
             <button type="submit" class="btn btn-primary">Login</button>
         </form>
     </div>
-
+    @error('email')
+        <div class="alert alert-danger">
+            {{ $message }}
+        </div>
+    @enderror
 
 </x-layout>

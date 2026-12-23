@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Enums\UserRole;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Employee;
@@ -22,7 +23,7 @@ class DashController extends Controller
     public function create()
     {
         $employees = Employee::all();
-        if (Auth::user()->role === 'admin') {
+        if (Auth::user()->role === UserRole::Admin) {
             return view('components.dashboard.admin', compact('employees'));
         } else {
             return view('components.dashboard.emp', compact('employees'));

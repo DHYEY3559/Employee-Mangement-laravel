@@ -46,6 +46,7 @@
             <span>{{ $value }}</span>
         </div>
     @endsession
+
 </body>
 
 </html>

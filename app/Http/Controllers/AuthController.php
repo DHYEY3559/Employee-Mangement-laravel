@@ -40,7 +40,7 @@ class AuthController extends Controller
             ->onlyInput('email');
         }
 
-        if(! $request->user()->is_active) {
+        if(!$request->user()->is_active) {
             Auth::logout();
             return back()
                 ->withErrors([
@@ -81,8 +81,13 @@ class AuthController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Request $request)
     {
-        //
+        Auth::logout();
+
+        request()->session()->invalidate();
+        request()->session()->regenerateToken();
+
+        return redirect('/login');
     }
 }

@@ -11,9 +11,12 @@
         @endguest
 
         @auth
-            <div class="flex items-center gap-3">
-                <a href="/logout" class="btn btn-ghost">Log Out</a>
-            </div>
+            <form action="/logout" method="post">
+                @csrf
+                <div class="flex items-center gap-3">
+                    <button type="submit" class="btn btn-ghost">Log Out</button>
+                </div>
+            </form>
         @endauth
     </div>
 </nav>
