@@ -16,4 +16,7 @@ Route::group(['middleware' => ['auth']], function (){
     Route::get('/dashboard', [App\Http\Controllers\DashController::class, 'create'])->name('dashboard');
 
     Route::get('/register', [EmployeeController::class, 'create'])->name('register');
+    Route::post('/register', [EmployeeController::class, 'store'])->name('register.store');
+
+    Route::get('/dashboard', [EmployeeController::class, 'index'])->name('employees.index');
 });
