@@ -4,7 +4,6 @@
         @csrf
         @method('PUT')
 
-
         <div class="flex flex-col gap-y-2">
             <label for="name" class="block text-sm font-medium">Name</label>
             <input id="name" name="name" type="text"
@@ -42,9 +41,14 @@
                 class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
         </div>
 
-        <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 text-white">
-            Save changes
-        </button>
+        <div class="flex gap-x-73 justify-center">
+            <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 text-white">
+                Save changes
+            </button>
+            <a href="{{ route('dashboard') }}" class="flex ml-4 rounded-lg bg-gray-300 px-4 py-2 text-black justify-center items-center">
+                Cancel
+            </a>
 
+        </div>
     </form>
 </x-layout>

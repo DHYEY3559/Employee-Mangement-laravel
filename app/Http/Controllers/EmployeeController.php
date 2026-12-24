@@ -125,8 +125,36 @@ class EmployeeController extends Controller
      */
     public function update(Request $request, Employee $employee)
     {
-        //
-    }
+        $validated = $request->validate([
+        'name' => ['required', 'string', 'max:255'],
+        'email' => ['required', 'email', 'max:255', 'unique:users,email,'.$employee->user_id],
+        'employee_code' => ['required', 'string', 'max:50', 'unique:employees,employee_code,'.$employee->id],
+        'phone' => ['nullable', 'string', 'max:20'],
+        'address' => ['nullable', 'string'],
+        'position' => ['nullable', 'string', 'max:100'],
+        'joining_date' => ['nullable', 'date'],
+        'employment_status' => ['required', 'in:active,inactive,on_leave,terminated,probation'],
+    ]);
+
+    $user = User::findOrFail($employee->user_id);
+    $user->update([
+        'name' => $validated['name'],
+        'email' => $validated['email'],
+    ]);
+
+    $employee->update([
+        'employee_code' => $validated['employee_code'],
+        'phone' => $validated['phone'] ?? null,
+        'address' => $validated['address'] ?? null,
+        'position' => $validated['position'] ?? null,
+        'joining_date' => $validated['joining_date'] ?? null,
+        'employment_status' => $validated['employment_status'],
+    ]);
+
+        return redirect()
+            ->route('employees.show', $employee->id)
+            ->with('success', 'Employee updated successfully.');
+            }
 
     /**
      * Remove the specified resource from storage.
