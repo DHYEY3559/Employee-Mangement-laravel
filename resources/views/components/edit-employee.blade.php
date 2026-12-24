@@ -1,0 +1,50 @@
+<x-layout>
+    <form action="{{ route('employees.update', $employee->id) }}" method="POST"
+        class="mx-auto max-w-xl space-y-4 rounded-xl border border-slate-200 bg-white p-6">
+        @csrf
+        @method('PUT')
+
+
+        <div class="flex flex-col gap-y-2">
+            <label for="name" class="block text-sm font-medium">Name</label>
+            <input id="name" name="name" type="text"
+                value="{{ old('name', $employee->name) }}"
+                class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
+
+            <label for="email" class="block text-sm font-medium">Email</label>
+            <input id="email" name="email" type="email"
+                value="{{ old('email', $employee->email) }}"
+                class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
+
+            <label for="employee_code" class="block text-sm font-medium">Employee code</label>
+            <input id="employee_code" name="employee_code" type="text"
+                value="{{ old('employee_code', $employee->employee_code) }}"
+                class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
+            
+            <label for="phone" class="block text-sm font-medium">Phone</label>
+            <input id="phone" name="phone" type="text"
+                value="{{ old('phone', $employee->phone) }}"
+                class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
+
+            <label for="address" class="block text-sm font-medium">Address</label>
+            <input id="address" name="address" type="text"
+                value="{{ old('address', $employee->address) }}"
+                class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
+            
+            <label for="position" class="block text-sm font-medium">Position</label>
+            <input id="position" name="position" type="text"
+                value="{{ old('position', $employee->position) }}"
+                class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
+
+            <label for="employment_status" class="block text-sm font-medium">Employment Status</label>
+            <input id="employment_status" name="employment_status" type="text"
+                value="{{ old('employment_status', $employee->employment_status) }}"
+                class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
+        </div>
+
+        <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 text-white">
+            Save changes
+        </button>
+
+    </form>
+</x-layout>

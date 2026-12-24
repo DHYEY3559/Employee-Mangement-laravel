@@ -32,10 +32,10 @@
                         <p class="mt-1 text-sm font-medium text-slate-800">{{ $employee->employee_code ?? '-' }}</p>
                     </div>
 
-                    <a href="{{ route('employees.show', $employee->id) }}"
+                    <a href="{{ route('employees.edit', $employee->id) }}"
                         class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">
                         <i data-lucide="user-round" class="size-4"></i>
-                        View full profile
+                        Edit profile
                     </a>
                 </div>
 

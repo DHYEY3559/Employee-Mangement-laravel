@@ -23,6 +23,11 @@ class EmployeeController extends Controller
         $employees = $user->role === UserRole::Admin
             ? DB::table('employees')
                 ->join('users', 'employees.user_id', '=', 'users.id')
+                ->when(
+                    $user->role === UserRole::Admin,
+                    fn ($query) => $query->where('users.role', '!=' , UserRole::Admin->value),
+                    fn ($query) => $query->where('employees.user_id', $user->id)
+                )
                 ->select(
                     'employees.*',
                     'users.name',
@@ -102,7 +107,17 @@ class EmployeeController extends Controller
      */
     public function edit(Employee $employee)
     {
-        //
+        $employee = DB::table('employees')
+            ->join('users', 'employees.user_id', '=', 'users.id')
+            ->where('employees.id', $employee->id)
+            ->select(
+                'employees.*',
+                'users.name',
+                'users.email'
+            )
+            ->first();
+        
+        return view('components.edit-employee', compact('employee'));
     }
 
     /**

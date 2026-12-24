@@ -19,4 +19,8 @@ Route::group(['middleware' => ['auth']], function () {
 
     Route::get('/dashboard', [EmployeeController::class, 'index'])->name('dashboard');
     Route::get('/employees/{employee}', [EmployeeController::class, 'show'])->name('employees.show');
+
+    Route::get('/employees/{employee}/edit', [EmployeeController::class, 'edit'])->name('employees.edit');
+
+    Route::put('/employees/{employee}', [EmployeeController::class, 'update'])->name('employees.update');
 });
