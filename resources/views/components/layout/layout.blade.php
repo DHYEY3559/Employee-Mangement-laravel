@@ -12,7 +12,7 @@
     <title>Employee Management System</title>
 </head>
 
-<body class="">
+<body class="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased">
     <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
         <div class="bg-primary/10 absolute -top-40 left-1/2 h-112 w-4xl -translate-x-1/2 rounded-full blur-3xl"></div>
     </div>
@@ -48,5 +48,12 @@
     @endsession
 
 </body>
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    });
+</script>
 
 </html>

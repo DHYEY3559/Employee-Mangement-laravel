@@ -1,7 +1,22 @@
+@php
+    use App\Http\Enums\UserRole;
+@endphp
+
 <x-layout>
     <div class="mx-auto max-w-3xl">
         <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-900">
-            
+            <div class="border-b border-slate-200 px-6 py-5 dark:border-slate-800 sm:px-10">
+                <div class="flex items-center gap-3">
+                    <span class="flex size-10 items-center justify-center rounded-xl bg-blue-600 text-white">
+                        <i data-lucide="user-plus" class="size-5"></i>
+                    </span>
+                    <div>
+                        <h1 class="font-semibold text-slate-900 dark:text-white">Register employee</h1>
+                        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Create an account and employee profile</p>
+                    </div>
+                </div>
+            </div>
+
             <form action="{{ route('register.store') }}" method="post">
                 @csrf
 
@@ -51,7 +66,7 @@
                                     required
                                     class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 shadow-sm outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
                                 >
-                                    @foreach (\App\Http\Enums\UserRole::cases() as $userRole)
+                                    @foreach (UserRole::cases() as $userRole)
                                         <option value="{{ $userRole->value }}">{{ $userRole->label() }}</option>
                                     @endforeach
                                 </select>
@@ -72,12 +87,12 @@
                             </div>
 
                             <div class="space-y-2">
-                                <label for="confirmPassword" class="block text-center text-sm font-medium text-slate-700 dark:text-slate-200">
+                                <label for="password_confirmation" class="block text-center text-sm font-medium text-slate-700 dark:text-slate-200">
                                     Confirm password
                                 </label>
                                 <input
-                                    id="confirmPassword"
-                                    name="confirmPassword"
+                                    id="password_confirmation"
+                                    name="password_confirmation"
                                     type="password"
                                     autocomplete="new-password"
                                     required
@@ -122,14 +137,28 @@
                             </div>
 
                             <div class="space-y-2">
-                                <label for="DOB" class="block text-center text-sm font-medium text-slate-700 dark:text-slate-200">
-                                    Date of birth
+                                <label for="position" class="block text-center text-sm font-medium text-slate-700 dark:text-slate-200">
+                                    Position
                                 </label>
                                 <input
-                                    id="DOB"
-                                    name="DOB"
+                                    id="position"
+                                    name="position"
+                                    type="text"
+                                    value="{{ old('position') }}"
+                                    placeholder="Software Developer"
+                                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                                >
+                            </div>
+
+                            <div class="space-y-2">
+                                <label for="joining_date" class="block text-center text-sm font-medium text-slate-700 dark:text-slate-200">
+                                    Joining date
+                                </label>
+                                <input
+                                    id="joining_date"
+                                    name="joining_date"
                                     type="date"
-                                    required
+                                    value="{{ old('joining_date') }}"
                                     class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 shadow-sm outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
                                 >
                             </div>

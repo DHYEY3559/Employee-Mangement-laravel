@@ -11,12 +11,12 @@ Route::group(['middleware' => ['guest']], function () {
     Route::post('/login', [AuthController::class, 'store'])->name('login.store');
 });
 
-Route::group(['middleware' => ['auth']], function (){
+Route::group(['middleware' => ['auth']], function () {
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
-    Route::get('/dashboard', [App\Http\Controllers\DashController::class, 'create'])->name('dashboard');
 
     Route::get('/register', [EmployeeController::class, 'create'])->name('register');
     Route::post('/register', [EmployeeController::class, 'store'])->name('register.store');
 
-    Route::get('/dashboard', [EmployeeController::class, 'index'])->name('employees.index');
+    Route::get('/dashboard', [EmployeeController::class, 'index'])->name('dashboard');
+    Route::get('/employees/{employee}', [EmployeeController::class, 'show'])->name('employees.show');
 });
