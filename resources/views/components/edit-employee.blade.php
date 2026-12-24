@@ -36,9 +36,14 @@
                 class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
 
             <label for="employment_status" class="block text-sm font-medium">Employment Status</label>
-            <input id="employment_status" name="employment_status" type="text"
-                value="{{ old('employment_status', $employee->employment_status) }}"
+            <select id="employment_status" name="employment_status"
                 class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
+                <option value="active" {{ old('employment_status', $employee->employment_status) === 'active' ? 'selected' : '' }}>Active</option>
+                <option value="on_leave" {{ old('employment_status', $employee->employment_status) === 'on_leave' ? 'selected' : '' }}>On Leave</option>
+                <option value="probation" {{ old('employment_status', $employee->employment_status) === 'probation' ? 'selected' : '' }}>Probation</option>
+                <option value="terminated" {{ old('employment_status', $employee->employment_status) === 'terminated' ? 'selected' : '' }}>Terminated</option>
+                <option value="inactive" {{ old('employment_status', $employee->employment_status) === 'inactive' ? 'selected' : '' }}>Inactive</option>
+            </select>
         </div>
 
         <div class="flex gap-x-73 justify-center">

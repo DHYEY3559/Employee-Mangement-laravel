@@ -71,6 +71,7 @@ class EmployeeController extends Controller
             'email' => $validated['email'],
             'role' => $validated['role'],
             'password' => Hash::make($validated['password']),
+            'email_verified_at' => now(),
         ]);
 
         Employee::create([

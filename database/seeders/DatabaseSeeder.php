@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
@@ -25,7 +24,6 @@ class DatabaseSeeder extends Seeder
                 'created_at' => now(),
                 'email_verified_at' => now(),
                 'is_active' => true,
-                'remember_token' => Str::random(10),
                 'role' => 'admin',
                 'updated_at' => now(),
             ],
