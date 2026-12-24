@@ -24,13 +24,15 @@ class StoreEmployeeRequest extends FormRequest
     public function rules(Request $request): array
     {
         return [
-            $request->validate([
-                'name' => 'required|string|max:255',
-                'email' => 'required|email|unique:employees,email',
-                'phone' => 'nullable|string|max:20',
-                'position' => 'nullable|string|max:255',
-                'department' => 'nullable|string|max:255',
-            ])
+            'Fullname' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'role' => ['required', 'string'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'phone' => ['nullable', 'string', 'max:20'],
+            'address' => ['nullable', 'string'],
+            'position' => ['nullable', 'string', 'max:100'],
+            'joining_date' => ['nullable', 'date'],
+            'employment_status' => ['required', 'string'],
         ];
     }
 }

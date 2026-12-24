@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,20 +16,21 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        User::updateOrCreate(
+            ['email' => 'hr@hrms.com'],
+            [
+                'name' => 'Dhyey',
+                'email' => 'hr@hrms.com',
+                'password' => bcrypt('password'),
+                'created_at' => now(),
+                'email_verified_at' => now(),
+                'is_active' => true,
+                'remember_token' => Str::random(10),
+                'role' => 'admin',
+                'updated_at' => now(),
+            ],
+        );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'hr@hrms.com',
-            'password' => bcrypt('password'),
-            'created_at' => now(),
-            'email_verified_at' => now(),
-            'id' => 1,
-            'is_active' => true,
-            'remember_token' => \Illuminate\Support\Str::random(10),
-            'role' => 'admin',
-            'updated_at' => now(),
-
-        ]);
+        $this->call(EmployeeSeeder::class);
     }
 }

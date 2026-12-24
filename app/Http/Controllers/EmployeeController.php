@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Enums\UserRole;
 use App\Models\Employee;
 use App\Models\User;
+use App\Http\Requests\StoreEmployeeRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -56,19 +57,9 @@ class EmployeeController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreEmployeeRequest $request)
     {
-        $validated = $request->validate([
-            'Fullname' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'role' => ['required', 'string'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
-            'phone' => ['nullable', 'string', 'max:20'],
-            'address' => ['nullable', 'string'],
-            'position' => ['nullable', 'string', 'max:100'],
-            'joining_date' => ['nullable', 'date'],
-            'employment_status' => ['required', 'string'],
-        ]);
+        $validated = $request->validated();
 
         $user = User::create([
             'name' => $validated['Fullname'],
